@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact affine-seed batching dichotomy for Keccak chi constraints: two-symbol seed accepts exactly 1/|F| or always, Sidon collapse forced at 38,400 over GF(2^16)",
+  "claim": "For short-seed batching of Keccak-f[1600] chi AND constraints where the coefficient of constraint i is generated from a uniform two-symbol seed (u,v) in a characteristic-two field F as c_i = u + alpha_i * v, with public labels alpha_i in F (pairwise-independent / Carter-Wegman style coefficients, so verifier randomness is two field symbols regardless of the 38,400 constraints), the acceptance frontier is an exact dichotomy with no intermediate regime. If e >= 1 chi constraints are violated with labels alpha_1..alpha_e, the number of accepting seeds is exactly |F| -- acceptance exactly 1/|F| -- whenever e is odd or the label sum alpha_1+...+alpha_e is nonzero, and exactly |F|^2 -- every seed accepts -- when e is even and the label sum vanishes. In particular one or two violated constraints with distinct labels are always caught except with probability exactly 1/|F|. The collapse case is unavoidable at Keccak scale: for any injective labeling of N constraints, if C(N,2) > |F|-1 then two disjoint label pairs share a pair-sum, producing four distinct violated constraints whose labels sum to zero and which every seed accepts; at N = 38,400 and |F| = 2^16, C(38400,2) > 65535, so a 32-bit affine seed over GF(2^16) has acceptance exactly 1/65536 on generic violation patterns but acceptance 1 on a forced four-violation pattern. The root theorem is anchored to the pinned EthLib Keccak chi: satisfied chi constraints contribute nothing and violated ones contribute their affine coefficient, so the accepting-seed count for claimed chi outputs is exactly the dichotomy count of the violated labels. Proved in Lean 4.36.0 with axioms propext/Classical.choice/Quot.sound only.",
+  "novelty": "Searched on 2026-12-15: all 442 credited research/submissions slugs on the research branch (zero hits for sidon, affine-seed, universal, pairwise-independent, short-seed, two-universal, carter), the live bricks index (399 indexed on keccak-proving; queries 'affine seed coefficient batching', 'pairwise independent coefficients', 'universal hashing chi', 'short seed batching', 'Sidon coefficient', 'AffineSeedExact' all zero matches), all 759 open plus 918 closed PR titles (445 merged), and GitHub issue search for AffineSeedExact (zero hits). No short-seed / affine / pairwise-independent coefficient batching result exists on this track. The nearest regimes randomize differently: sparse-coefficient batching (open PR #1756) draws each coefficient independently from the weight-at-most-one alphabet, so randomness grows with the constraint count and acceptance is capped at 1/(w+1); here all coefficients are deterministic affine functions of one two-symbol seed, and the new content is the exact 1/|F|-or-1 dichotomy governed by violated-count parity and label sum, plus the forced Sidon four-violation collapse when C(N,2) > |F|-1. Coefficient-alphabet caps (PR #850) and nonzero-coefficient batching (open PR #1667) draw coefficients independently from an alphabet; power-batched zerocheck (open PR #1665) uses geometric coefficients r^i of a single challenge with a degree-count of bad challenges, not affine coefficients u + alpha_i v with a parity/label-sum dichotomy. Parity, fixed-weight parity, sign-only batching and subset sampling use dense bits, signs, or constraint sampling, not a two-symbol field seed. Sidon classification in squarefree monomial RMFE (open PR #1369) classifies encoder monomial supports for channel packing; it does not analyze checking-seed soundness or the forced collapse of affine coefficient batching.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1756",
+      "relationship": "Sparse-coefficient batching: independent weight-at-most-one coefficients in GF(2)^w accept at most 1/(w+1), equality iff at most two violations (open). Different randomness structure: coefficients there are independent per constraint; here every coefficient is u + alpha_i v from a single two-symbol seed, giving an exact 1/|F|-or-1 dichotomy by parity and label sum and a forced Sidon collapse at scale, neither of which appears in the sparse frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1665",
+      "relationship": "Power-batched zerocheck of the 24-round chi trace: geometric coefficients r^i, exactly 38,399 bad challenges (open). A single challenge raised to constraint-index powers; affine-seed coefficients u + alpha_i v are linear in the seed, so acceptance is governed by one linear equation in (u,v) and is exactly 1/|F| or 1, with collapse exactly on even label-sum-zero patterns."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/850",
+      "relationship": "Coefficient alphabet caps: exact 1/|S| worst case for independently drawn coefficients from an arbitrary alphabet S. Independence per constraint is essential there; affine-seed coefficients are maximally correlated through the shared seed, which is exactly what creates the acceptance-1 collapse patterns classified here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1667",
+      "relationship": "Nonzero-coefficient batching: independent uniform nonzero coefficients, worst case 1/(q-1) at weight two (open). Independent draws again; no shared-seed correlation, no parity/label-sum dichotomy, no Sidon collapse."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/990",
+      "relationship": "Parity batching of all 38,400 chi AND constraints with error exactly 2^(-k). Dense independent GF(2) coefficients amplify exponentially in batches; a two-symbol affine seed cannot amplify past 1/|F| and collapses to acceptance 1 on forced four-violation patterns."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1095",
+      "relationship": "Fixed-weight parity batching is unsound: even weight always escapes (open). Fixes the Hamming weight of a GF(2) coefficient vector; the affine-seed collapse here is governed by label-sum vanishing in characteristic two, a different algebraic condition with an exact dichotomy rather than a weight threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1369",
+      "relationship": "Squarefree monomial RMFE Sidon classification for encoder supports and packing width (open). Sidon structure there classifies monomial encoders; here pair-sum collisions of constraint labels force a soundness collapse of affine-seed checking, a different object and conclusion."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+      "relationship": "FIPS 202 defines Keccak-f[1600] and its chi step; the chi AND constraints are the checking instance batched here. The standard contains no randomized checking or batching soundness analysis."
+    }
+  ],
+  "research_direction": "Keccak GKR/sumcheck checking regimes: exact dichotomy and forced collapse of short-seed affine coefficient batching of chi constraints",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines Keccak-f[1600] and the chi step whose AND constraints are batched here; the pinned EthLib chi is the anchor of the root theorem.",
+        "priority_evidence": "FIPS 202 published 2015, long before this proof; it contains no batching soundness result."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1756",
+        "title": "Exact sparse-coefficient batching frontier for Keccak chi constraints: weight-one coefficients accept at most 1/(w+1), equality iff at most two violations",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Closest prior checking regime: independent sparse coefficients. The shared two-symbol seed, parity/label-sum dichotomy, and forced Sidon collapse are the new step here.",
+        "priority_evidence": "Open PR #1756 predates this submission; searched 2026-12-15 among 759 open and 918 closed PR titles, 442 credited slugs, and 399 indexed bricks with zero affine-seed batching matches."
+      }
+    ],
+    "discovery_basis": "Searched credited research/submissions slugs (442), bricks index queries for affine-seed/pairwise-independent/universal-hashing/short-seed/Sidon coefficient batching and the theorem name (399 indexed, 0 matches), GitHub open+closed PR titles (759 open, 918 closed, 445 merged) for sidon/affine-seed/universal/pairwise-independent/short-seed/carter, and GitHub issue search for AffineSeedExact (0 hits) on 2026-12-15. Search limits: PR bodies were title-searched only, so an unmerged PR body could in principle overlap; credited records were slug-searched and bricks were query-searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-affine-seed-batching-exact-dichotomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-affine-seed-batching-exact-dichotomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the affine-seed (pairwise-independent) coefficient batching regime by competition search across credited slugs, bricks, and open/closed PR titles; stated and proved the exact acceptance dichotomy by violated-count parity and label sum, the two-violation case, the forced Sidon four-violation collapse when C(N,2) > |F|-1, and the N=38,400, |F|=2^16 instantiation in Lean 4.36.0, anchored to pinned EthLib chi, verified locally with lean --trust=0 exit 0 and axioms propext/Classical.choice/Quot.sound only."
+  },
+  "limitations": "The theorem classifies uniform two-symbol affine seeds c_i = u + alpha_i v over a characteristic-two field exactly: acceptance 1/|F| unless the violated count is even and the label sum vanishes, in which case acceptance is 1; collapse is forced for injective labelings when C(N,2) > |F|-1, instantiated at N=38,400 and |F|=2^16. It does not analyze higher-degree seed polynomials (u + alpha_i v + alpha_i^2 w), non-uniform seeds, adaptive label choice after seeing the seed, or repeated independent affine batches; those regimes have different frontiers and are distinguished in prior_art. The Keccak tie is through the chi AND constraints being batched and the 38,400-constraint scale; the dichotomy itself is proved for general characteristic-two fields and labelings."
+}
