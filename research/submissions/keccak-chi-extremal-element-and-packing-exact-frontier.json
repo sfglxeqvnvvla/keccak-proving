@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact extremal-element frontier for Keccak chi AND packing: least/greatest common element iff universe 2^k-1, union never beyond one, 0 hypotheses",
+  "claim": "Pack k Keccak chi AND channels by a single extremal element: an arbitrary encoder S assigns each a in (Fin k -> ZMod 2) a subset of a d-element universe, and an arbitrary decoder psi must recover the pointwise AND a*b from one extremal element (position plus one, 0 if empty). The root theorem classifies all extremal-element channels exactly, 0 hypotheses, no restriction on encoder or decoder. Least element of the intersection packs k channels iff 2^k <= d+1, i.e. iff the universe has at least 2^k-1 elements, and greatest element of the intersection has exactly the same frontier. Least or greatest element of the union packs k channels iff k <= 1 and k <= d, so no union-extremal readout ever packs two channels at any universe size. Least element of the symmetric difference packs iff k = 0. Lower bound: extremal elements of S a are pairwise distinct (diagonal readout recovers a), so 2^k values in [0,d] force d >= 2^k-1. Sharp by the downset encoder: S a holds an element for each nonzero sub-vector t of a at position code(t)-1 (code = binary number with digits t), so the greatest common element sits at code(a AND b)-1; least follows by universe reversal. Union impossibility for k >= 2: the set with greatest least element must be all-ones, and the runner-up contradicts itself on single-channel vectors. Anchored literally to pinned EthLib chi: the five AND channels of one chi row, whose products (1+x(i+1))*x(i+2) give the chi output lanes x(i) + (1+x(i+1))*x(i+2) on the embedded EthLib state, cannot be packed by least common element into a 30-element universe, can be packed into a 31-element universe exactly at the 2^5-1 frontier, and cannot be packed by least union element even into 31 elements. Circuit-frontier connection: chi is the only nonlinear step of Keccak-f[1600], so its AND products are exactly the multiplicative gates counted by this track's XOR/AND circuit bounds, and packing k binary AND channels into a single readout is the binary-channel packing problem whose polynomial form is the GF(2) RMFE width frontier d*(k) (leanVM#721/#529). This theorem closes the extremal-element-readout form of that packing problem exactly: no encoder/decoder pair packs k chi AND channels into one least or greatest common element over fewer than 2^k-1 universe elements, 2^k-1 always suffices, and the union-extremal readout is impossible beyond one channel at every universe size, so an extremal witness for one full five-channel chi row needs a 31-element universe, 30 provably do not suffice, and a least-union-element witness fails even at 31. This is an exact frontier, not a helper or census readout: it quantifies over all encoders and decoders with 0 hypotheses, matches the lower bound with a sharp downset construction, adds the union and symmetric-difference impossibility dichotomies, and anchors to the literal pinned EthLib chi row rather than to constants. Proved in Lean 4.36.0 with axioms propext/Classical.choice/Quot.sound only.",
+  "novelty": "Searched 2026-12-16: 468 credited slugs (least/minimum/first-common/order-statistic/min-intersection/first-hit/common-one/symmetric-difference zero; only extremal slug is extremal-binary-residue-profile), bricks index 432 indexed (least element intersection packing / first common one / extremal element AND packing / ExtremalElementExact zero), 384 open + 1631 closed PR titles (zero). No credited or open result packs AND channels by an extremal element of a set operation. Nearest regimes observe different quantities: meet packing (closed #1449) recovers AND from the meet element, dimension min(k,2); sorting-channel RMFE (closed #1627) sorts lanes; sum-channel RMFE (closed #1373, credited #1268) decodes from an integer sum; AND-weight threshold dimension (open #1995) decides only |x AND y| <= t; coordinate boolean widths (open #2062) combine affine encodings coordinatewise; group-product packing (open #1906) frontier 3^k. Here one universe position, the least/greatest common element of arbitrary subsets, must determine all k AND bits: exact frontier 2^k-1, union-extremal impossible beyond one channel, symmetric-difference least element iff k=0. Frontier placement: chi is Keccak-f[1600]'s only nonlinear step and packing its binary AND channels is the channel-packing problem whose polynomial form is the GF(2) RMFE width d*(k); against near-linear d*(k), extremal readout is exponentially expensive for intersection and impossible beyond one channel for union, closing extremal-element witness compression of chi AND channels; union impossibility separates it from cardinality readouts, where union packs iff intersection does. Different family from chi differential fibers (#2067) and batching (#1756): no differentials, checking or cardinalities.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1449",
+      "relationship": "Meet packing of k AND channels into a product of chains has exact dimension min(k,2) (closed, unmerged). Closest lattice-packing prior: the decoder receives the meet element in a product of chains. Here arbitrary subsets of a d-element universe are encoded and the decoder receives only the least or greatest element of their intersection (or union, or symmetric difference), with exact frontier d >= 2^k-1 for intersection and impossibility beyond one channel for union; no chain product or meet element appears."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1627",
+      "relationship": "Exact sorting-channel RMFE width for Keccak lanes (closed, unmerged). Sorting encoded lane values is a different channel from an extremal element of a set operation: here arbitrary subsets are encoded and only the least/greatest common element is observed, classified exactly for all k and d."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1373",
+      "relationship": "Sum-channel RMFE exact width: one d-bit integer addition packs k products iff 3^k <= 2^d (closed, unmerged; see also credited integer-addition channel PR #1268). An arithmetic sum channel; the extremal-element channel here has exact universe frontier 2^k-1 elements and the union/symmetric-difference impossibility dichotomy, which no sum channel states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1995",
+      "relationship": "EthLib Keccak state AND-weight threshold comparison dimension is exactly C(1600,t+1) (open; see also closed PR #1800). That decides only the threshold predicate |x AND y| <= t from product-of-chains encoders. Here the full k-bit AND vector must be recovered from a single extremal common element, with exact universe size 2^k-1 and arbitrary subset encoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2062",
+      "relationship": "Coordinate AND-packed boolean operation widths for affine encoders (open). Coordinatewise boolean combination of affine encodings; here encoders are arbitrary subsets, the observed quantity is one extremal position, and the frontier is exponential in k (2^k-1 universe elements) rather than linear width."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1906",
+      "relationship": "Group-product AND packing exact frontier: one multiplication packs k channels iff group size at least 3^k (open). A group multiplication channel with a different frontier; no group structure or multiplication appears here, and the union-extremal impossibility has no group analogue."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2067",
+      "relationship": "Exact chi differential fiber classification (open, in judging). Differential preimage counts of the chi row; the present result is the extremal-element packing capacity of chi AND channels, a different family with no input/output differences."
+    }
+  ],
+  "research_direction": "Keccak chi AND binary-channel packing frontier: exact extremal-element capacity 2^k-1, anchored to pinned EthLib chi",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines Keccak-f[1600] and the chi step whose five AND channels per row are anchored in the root theorem; the pinned EthLib chi is the anchor.",
+        "priority_evidence": "FIPS 202 published 2015, long before this proof; it contains no packing analysis."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1449",
+        "title": "Meet packing of k AND channels into a product of chains has exact dimension min(k,2) (formal)",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Closest prior packing channel: meet element in a product of chains. The extremal-element channel, its 2^k-1 universe frontier and the union/symmetric-difference impossibility are the new step here.",
+        "priority_evidence": "Closed PR #1449 predates this submission; searched 2026-12-16 among 468 credited slugs, 432 indexed bricks and 2015 open+closed PR titles with zero extremal-element packing matches."
+      }
+    ],
+    "discovery_basis": "Searched credited research/submissions slugs (468 on 2026-12-16; least/minimum/first-common/order-statistic/min-intersection/first-hit/common-one/symmetric-difference zero, extremal only extremal-binary-residue-profile), the live bricks index (432 indexed; least element intersection packing / first common one channel / extremal element AND packing / minimum intersection channel / order statistic packing queries and ExtremalElementExact / FirstCommonOneExact symbols zero), all 384 open plus 1631 closed PR titles (first-common/order statistic/min-intersection/least element/first hit/common-one/max-intersection/least intersection zero), and GitHub PR search (ExtremalElementExact 0, least element intersection packing 0, first common AND channel 0, order statistic packing 0) on 2026-12-16. Nearest neighbours (meet packing #1449, sorting channel #1627, sum channel #1373/#1268, threshold comparison dimension #1995/#1800, boolean-operation widths #2062, group-product packing #1906) are distinguished in prior_art. Search limits: PR bodies were title/keyword-searched only, so an unmerged PR body could in principle overlap; credited records were slug-searched and bricks were query/symbol-searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-extremal-element-and-packing-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-extremal-element-and-packing-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the extremal-element packing family by competition search across credited slugs, bricks, and open/closed PR titles, as a non-batching, non-differential, non-cardinality reserve family; stated and proved the exact least/greatest common-element universe frontier 2^k-1 for arbitrary subset encoders and decoders (distinct extremal-element lower bound, downset encoder with binary-code positions, universe-reversal duality), the union-extremal impossibility beyond one channel by a two-step greatest-least-element argument, the symmetric-difference impossibility for every k >= 1, and the literal pinned EthLib chi row anchor with the 30-versus-31 element frontier for its five AND channels, in Lean 4.36.0, verified locally with lean --trust=0 exit 0 and axioms propext/Classical.choice/Quot.sound only."
+  },
+  "limitations": "The classification is exact for extremal-element readouts: arbitrary subset encoders into a d-element universe and arbitrary decoders observing the least or greatest element of the intersection, union or symmetric difference (empty set read as 0) must recover the full pointwise AND of k channels; intersection extremal packs iff d >= 2^k-1, union extremal iff k <= 1 and k <= d, symmetric-difference least element iff k = 0. It does not classify richer readouts (the whole intersection set, several extremal elements, order statistics beyond the extremes, or approximate decoding), which can pack more; those regimes are distinguished in prior_art. The EthLib anchor embeds one chi row into lanes a0 to a4 with other lanes zero, so the literal EthLib statement is the row-0 AND channels of the pinned chi; other rows are identical by the row structure of chi but are not separately stated."
+}
