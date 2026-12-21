@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact border AND frontier for Keccak chi AND channels: first-order degeneration with m gates iff k <= m, 0 hypotheses",
+  "claim": "The exact border (first-order degeneration) AND frontier of Keccak chi AND channels is classified, with no hypotheses. For channel vectors a, b in (Fin k -> ZMod 2), BD k m says the k AND channels a h * b h are the constant term of a degenerating m-gate AND layer: gate j has affine input forms F j + t F' j and G j + t G' j in (a, b) over the dual parameter t, output h reads the gates out with coefficients c h j / t + d h j plus an affine term, and the limit as t -> 0 exists and equals a h * b h. Cancelling the pole is exactly the first root equation sum_j c h j (F j)(G j) = affine, and the constant term is the second: sum_j c h j (F' j G j + F j G' j) + d h j (F j)(G j) = a h * b h + affine. This is the tangent/border relaxation of a depth-one AND layer: unlike ordinary gate count, the gate forms may move with t and the readout may blow up like 1/t, the regime in which border rank beats rank for matrix multiplication. The root theorem proves three components. (1) Exact frontier: BD k m iff k <= m for all k, m, so degeneration buys no gate at all for AND channels. Necessity extracts the a_i b_l cross coefficients of both equations: with W j the cross-coefficient matrix of gate j, the pole equation says theta (c h) = 0 for the linear map theta sending readout weights to sum_j mu j W j, while contracting the constant-term equation against any lam in the kernel of the readout transpose phi (lam |-> (sum_h lam h c h j)_j) kills every derivative term and leaves diag(lam) = theta(mu), mu j = sum_h lam h d h j; rank-nullity for phi and theta then forces k <= m. Sufficiency is the ordinary layer F j = a j, G j = b j, c = 0, d = identity. (2) Sharpness at every k: BD k k holds and BD k (k - 1) fails for k >= 1, so one gate below k is already fatal however the forms degenerate and however fast the readout blows up. (3) Anchored literally to the pinned EthLib chi (FIPS 202 section 3.2.4, the only nonlinear Keccak step): BD 5 5 holds, BD 5 4 fails, and the embedded EthLib chi row lanes are x i + (1 + x (i + 1)) * x (i + 2) for every row input x and lane i. The five chi AND channels (1 + x (i + 1)) * x (i + 2) therefore have border AND complexity exactly five in this independent-channel model: no four-gate layer, even degenerating with 1/t readout, has them as its limit. Proved in Lean 4.36.0 with axioms propext/Classical.choice/Quot.sound only.",
+  "novelty": "Searched on 2026-12-21 after refreshing both indexes: all 585 credited research/submissions slugs on the research branch (border, degeneration, tangent, first-order and approximate-rank slugs all zero), the live bricks index (544 indexed; queries 'border rank degeneration AND gates Keccak chi', 'first order degeneration tangent AND layer chi', 'approximate bilinear rank AND channels border' and symbol BorderExact all zero matches), all 320 open plus 2648 closed PR titles (588 merged; border and first-order titles zero, degeneration titles are SP 800-185 framing, tangent titles are the chi tangent form and tangent-algebra RMFE below), and GitHub PR search ('border rank' keccak 0, BorderExact 0, slug 0). No credited or open result prices border/degeneration gate count for AND channels. Nearest regimes price other relaxations: average-error approximate AND computation (credited keccak-chi-approximate-and-frontier: gates may err on a fraction of inputs), a lookup table priced against gates (#2919: arbitrary decoder function of r linear forms), the linear-bottleneck width of an ordinary AND layer (gate inputs factoring through w linear forms, quadratic decoder, no parameter t), hint bits and form banks (side information or operand pools for a non-degenerating layer), and the chi tangent form itself (#1398 closed: symmetric bilinear rank of the Jacobian/tangent form of chi, a fixed bilinear form, not a degenerating gate layer). Here the relaxation is algebraic degeneration of the layer itself, forms and readout depending on t with a 1/t pole, and the frontier BD k m iff k <= m is exact at every k and m by the cross-coefficient rank-nullity argument, a different family from error tolerance, lookup width, bottleneck width and tangent-form rank.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1398",
+      "relationship": "Exact symmetric bilinear rank of the Keccak chi tangent form: 10n products for n rows (closed). That prices decomposing the fixed tangent/Jacobian bilinear form of chi. Here no tangent form is decomposed: the AND layer itself degenerates, gate forms F + t F' and readout c/t + d, and the exact border gate frontier for k AND channels is k, including sufficiency and failure at k - 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1270",
+      "relationship": "Square-zero tangent-algebra binary RMFE exact classification: two channels at width three, three impossible (closed). That is RMFE packing width over the dual-number algebra. Here the dual parameter deforms an AND layer computing chi channels and the cost is gate count m, with frontier k <= m; no packing product or RMFE width is priced."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2986",
+      "relationship": "Exact width seven for coefficient-vector RMFE packing of the Keccak chi tangent (open). RMFE width for tangent data again. Here the resource is the number of degenerating AND gates and the statement is the iff BD k m iff k <= m for all k, m, anchored to the EthLib chi row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-approximate-and-frontier.json",
+      "relationship": "Credited approximate AND frontier: an AND layer may compute chi channels with bounded average error. Error tolerance is a different relaxation from algebraic degeneration: here the limit computes every channel exactly on every input, but gate forms move with t and readout coefficients have a 1/t pole, and still m >= k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2919",
+      "relationship": "Exact AND-gate / lookup-width frontier for Keccak chi AND channels: m gates plus one width-r lookup (closed, merit rejected). The second resource there is a lookup table. Here there is no table and no extra resource: the same m gates are allowed to degenerate, and degeneration alone cannot go below k gates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1468",
+      "relationship": "Keccak chi affine-form-bank frontier: operand reuse cannot go below 5n distinct affine forms for the chi layer (closed). That prices the operand pool of a fixed layer. Here forms are unrestricted and may depend on the degeneration parameter t; the priced resource is gate count in the border relaxation, exact frontier k <= m."
+    }
+  ],
+  "research_direction": "Keccak chi AND channels: exact border (first-order degeneration) AND frontier BD k m iff k <= m, EthLib chi anchor",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines Keccak-f[1600] and the chi step (section 3.2.4) whose five AND channels per row are anchored in the root theorem; the pinned EthLib chi is the anchor.",
+        "priority_evidence": "FIPS 202 published 2015, long before this proof; it contains no border-complexity analysis."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1398",
+        "title": "Exact symmetric bilinear rank of the Keccak chi tangent form (closed)",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Closest tangent-flavoured prior result on this track: bilinear rank of the chi tangent form. The exact border gate frontier for degenerating AND layers is the new step here.",
+        "priority_evidence": "Closed PR #1398 predates this submission; searched 2026-12-21 among 585 credited slugs, 544 indexed bricks and 2968 open+closed PR titles with zero border/degeneration gate-count matches."
+      }
+    ],
+    "discovery_basis": "Searched credited research/submissions slugs (585 on 2026-12-21 after index refresh; border/degeneration/tangent/first-order slugs zero), the live bricks index (544 indexed; border rank degeneration / first order degeneration tangent / approximate bilinear rank queries and BorderExact symbol zero), all 320 open plus 2648 closed PR titles (588 merged; border and first-order titles zero, tangent titles are chi tangent form and tangent-algebra RMFE), and GitHub PR search ('border rank' keccak 0, BorderExact 0, slug 0) on 2026-12-21. Nearest neighbours (tangent form rank #1398, tangent-algebra RMFE #1270, tangent RMFE width #2986, approximate AND credited, lookup-width #2919, form-bank #1468) are distinguished in prior_art. Search limits: PR bodies were title/keyword-searched only, so an unmerged PR body could in principle overlap; credited records were slug-searched and bricks were query-searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-border-degeneration-and-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-border-degeneration-and-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the border-degeneration family by competition search across refreshed credited slugs, bricks, and open/closed PR titles, as a track-core reserve family distinct from the linear-bottleneck claim in judging, from the merit-rejected lookup-gate, Boolean-rank, hybrid-gate-product and abstract-channel forms; stated and proved the exact border AND frontier for k Keccak chi AND channels under first-order degeneration of an m-gate AND layer (BD k m iff k <= m: necessity by extracting a_i b_l cross coefficients of the pole and constant-term equations and rank-nullity for the readout transpose and cross-coefficient map, under which every diagonal matrix diag(lam) for lam in the readout kernel lies in the theta image while the pole equation puts the readout range in the theta kernel; sufficiency by the ordinary layer; sharpness BD k k and not BD k (k - 1)), and the literal pinned EthLib chi row anchor (BD 5 5, not BD 5 4, row lanes x i + (1 + x (i + 1)) * x (i + 2)), in Lean 4.36.0, verified locally with lean --trust=0 exit 0 and axioms propext/Classical.choice/Quot.sound only."
+  },
+  "limitations": "The frontier is exact for the stated first-order degeneration model: m AND gates with affine input forms F j + t F' j, G j + t G' j and readout coefficients c h j / t + d h j plus affine terms, whose limit as t -> 0 is the k independent AND channels a h * b h; BD k m iff k <= m. Higher-order poles, deeper degenerating layers, and degenerations over extension fields are not stated, although the cross-coefficient obstruction is the first-order shadow of the flattening obstruction. It does not exploit the linkage between the two operands in a concrete chi row (a = 1 + x(i+1), b = x(i+2) share the row input x), so it is not by itself a border lower bound for the linked chi row with affine readout, where that linkage is exactly what the ordinary five-gate layer uses; the EthLib anchor identifies the five chi AND channels and the construction gives border complexity exactly five for them in this independent-channel model. Error-tolerant approximation, lookup tables, hint bits and bottleneck wiring are different relaxations distinguished in prior_art. The EthLib anchor embeds one chi row into lanes a0 to a4 with other lanes zero; other rows are identical by the row structure of chi but are not separately stated."
+}
