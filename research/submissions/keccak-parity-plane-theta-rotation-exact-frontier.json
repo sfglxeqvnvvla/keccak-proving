@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact parity-plane frontier of EthLib Keccak: theta rotates slice parity, order exactly 64, chi plane parity is adjacent-AND quadratic",
+  "claim": "For every Keccak state with no extra hypotheses, ParityPlaneExact.result classifies the parity plane (slice parity, the XOR of all 25 bits at a fixed z, written P a z in ZMod 2) of the pinned EthLib KeccakBits step mappings exactly. Theta rotates the parity plane by one slice: P (theta a) z = P a (z-1) for every state and slice, so the parity plane is a rigid rotation invariant of the linear layer rather than being erased. Pi preserves every slice parity exactly. Iota flips slice parity exactly by the round-constant bit: P (iota ir a) z = P a z + ind (roundConstantBit ir z). Chi makes slice parity exactly the adjacent-AND quadratic form Q a z, the XOR over all rows of a[x+1,y,z] AND a[x+2,y,z], with no linear term surviving. Composing the FIPS 202 round, one full round has slice parity exactly Q (pi (rho (theta a))) z plus the round-constant bit, so the parity-plane constraint a GKR or sumcheck layer must respect is degree exactly two in the pre-chi state. Finally the theta rotation is sharp: 64 theta steps restore every slice parity, no smaller positive number of theta steps does so for all states (a one-bit state witnesses every 0<k<64), and theta fixes the whole parity plane of a state if and only if that parity plane is constant in z.",
+  "novelty": "Three-gate search on 2026-12-22: no credited slug (661 in the research tree), no bricks hit and no open PR occupies this exact classification; the slug file itself is absent from research (404). The closest prior, closed PR #3079, stated the four step-mapping slice-parity laws (theta shift, pi invariant, iota flip, chi quadratic) and was rejected on merit, so those laws alone are not claimed as new here. What is new is the sharp completion around them: the theta parity-plane rotation has exact order 64 (every 0<k<64 fails on a one-bit witness, 64 always restores), theta fixes a state's whole parity plane iff that plane is constant in z, and the composed FIPS 202 round has slice parity exactly the adjacent-AND quadratic form of the pre-chi state plus the round-constant bit, so the parity-plane constraint a GKR or sumcheck layer must respect after one full round is degree exactly two with no linear term. The root anchors to the pinned EthLib KeccakBits theta, rho, pi, chi, iota, round and roundConstantBit declarations themselves, not to an abstract channel.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3079 (closed, merit-rejected 0)",
+      "relationship": "Exact slice-parity step frontier: chi quadratic form, theta shift, pi invariant, iota flip iff, sharp. Rejected on merit/novelty, so the four step laws are prior art, not the contribution here. This result adds the sharp order-64 rotation classification (no smaller positive theta power restores all slice parities), the constant-plane fixed iff, and the composed full-round parity law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2194 (closed, proof-invalid)",
+      "relationship": "Exact slice-parity frontier: theta shifts the profile by one, chi makes it quadratic; stopped at proof/bundle check before merit. Same step-law core as #3079; distinguished by the order/fixed/full-round completion above."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3336 (open)",
+      "relationship": "Theta parity-rotation in the column-parity sense: column parities rotate iff all equal. This result is about the 25-bit slice (parity-plane) parity, which theta rotates unconditionally by one slice with exact order 64; no iff hypothesis is needed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2959 (closed)",
+      "relationship": "Chi row-parity plane adjacent-AND parity with pi, rho and iota defect, closed unmerged. This result adds the theta slice-parity rotation, its exact order and fixed-plane classification, and the full-round composition; the chi quadratic form is one of six components."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1177 (merged)",
+      "relationship": "Chi erases column parity: input and output column parity planes occur together through chi. That is column parity through chi only; here slice parity through theta, pi, iota, chi and the full round is classified exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1712 (open)",
+      "relationship": "Parity-plane chi AND-gate frontier (1920 gates jointly with chi). This is not a gate count: it is the exact parity-plane evolution law and rotation order, with no circuit claim."
+    }
+  ],
+  "research_direction": "EthLib KeccakBits parity plane: theta slice-parity rotation order 64, chi adjacent-AND quadratic plane parity, full-round parity constraint",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+        "title": "EthLib KeccakBits bit model (pinned source)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Supplies theta, rho, pi, chi, iota, round, column and roundConstantBit being classified.",
+        "priority_evidence": "Pinned at 212d502f in Policy v7 before this proof; three-gate search 2026-12-22 (661 credited slugs, 617 bricks query+symbol, 3318 PR titles) found no credited or open coverage of the order-64/fixed-plane/full-round completion; closed #3079/#2194 cover only the step laws."
+      },
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202: SHA-3 Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Normative source: section 3.2 defines theta, rho, pi, chi and iota and section 3.3 the round Rnd = iota after chi after pi after rho after theta, whose parity-plane evolution is classified.",
+        "priority_evidence": "FIPS 202 (2015) predates the pinned EthLib code and is the specification it implements."
+      }
+    ],
+    "discovery_basis": "Searched credited slugs (661 fresh), bricks index (617, query+symbol) and PR titles (3318, 329 open, 652 merged) plus live PR search for parity-plane, plane parity and theta rotation on 2026-12-22; zero credited slug, zero bricks hits, no open PR on this classification; closed #3079 (merit-rejected step laws) and #2194 (proof-invalid), open #3336/#1712 and merged #1177 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-parity-plane-theta-rotation-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-parity-plane-theta-rotation-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by three-gate competition search, stated and proved the exact classification in Lean 4.36.0 against the pinned EthLib imports, verified locally with lean --trust=0 (exit 0, axioms propext/Classical.choice/Quot.sound only, canonical pp.all measured 15817B, triviality 0/6)."
+  },
+  "limitations": "Exact parity-plane (slice parity) evolution of the five step mappings and one full round only: column and lane parities, multi-round parity trails and AND-gate counts for computing the parity plane are not classified. No milestone statement is claimed."
+}
