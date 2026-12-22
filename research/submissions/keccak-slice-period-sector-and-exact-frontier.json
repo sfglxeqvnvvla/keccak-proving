@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact slice-period sector frontier of EthLib Keccak: iota-free round invariance, 25d chi AND products, iota exit iff",
+  "claim": "For the pinned EthLib KeccakBits step mappings, SlicePeriodExact.result classifies every slice-period sector P d, the states whose bit at (x,y,z) repeats after a slice shift by d, with no extra hypotheses. The iota-free round chi after pi after rho after theta preserves every such sector for every d. Iota preserves the sector for every sector state if and only if the round-constant bit itself is d-periodic in z, so iota is the exact and only exit from the sector in a full FIPS 202 round. For every positive divisor d of 64 the sector is parametrized exactly by the 25d bits b[x,y,z mod d] and has exactly 2^(25d) states. On the sector the chi layer therefore needs only the 25d AND products indexed by (x,y,r) with r in Fin d, one per row position and period residue instead of 1600, and these products are sharp: their quadratic monomials are linearly independent as functions on the sector, since any ZMod 2 coefficient family whose monomial sum vanishes on every sector state is identically zero. The frontier is the exact AND-gate saving of a slice-periodic subspace trail through the nonlinear layer, together with the exact iota condition that breaks the trail.",
+  "novelty": "Three-gate search on 2026-12-22: no credited slug among 661 in the research tree, no bricks hit among 617 indexed bricks by query or symbol, and no open, merged or closed PR among 3374 titles occupies slice-period, periodic-sector, z-constant or invariant-sector territory; the slug is absent. The closest priors are distinguished in prior_art: slice-permutation equivariance (open #3372) classifies which slice permutations commute with each step, not the period sectors, their dimension, their chi AND-product count or the iota exit condition; the promised-chi rank frontier (open #3018) is a general promised-layer formula and does not identify this sector, its round invariance or its 25d count; affine subspace trails of codimension at most three (merged #1031) collapse, whereas these sectors have codimension 1600-25d and survive every iota-free round. The root anchors to the pinned EthLib KeccakBits theta, rho, pi, chi, iota and roundConstantBit declarations themselves, not to an abstract channel, and it is disjoint from the slice-parity step laws rejected in closed #3079.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3372 (open)",
+      "relationship": "Exact slice-permutation equivariance: chi/pi always, theta/rho/lambda iff rotation, iota iff constant invariant. That classifies commuting slice permutations; this result classifies the slice-period sectors themselves, their exact parametrization and cardinality 2^(25d), the sharp 25d chi AND products on them, and iota preservation iff round-constant d-periodicity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3018 (open)",
+      "relationship": "Exact XOR-AND complexity of any promised chi layer as the promised quadratic-monomial rank. A general promise formula; it does not identify the slice-period sector, prove iota-free round invariance, count 25d products, or give the iota exit iff. Here the monomial independence is proved concretely on this sector."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1031 (merged)",
+      "relationship": "Affine subspace trails of codimension at most three collapse across Keccak rounds. These slice-period sectors have codimension 1600-25d, far above three, and are preserved by every iota-free round; the only exit is iota, classified exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2979 (closed, unmerged)",
+      "relationship": "Exact rho fixed-point frontier by lane-offset gcd classes. Rho-fixed states are a different, larger set and are not chi-invariant in general; slice-period states are the rotation-invariant sector preserved by theta, rho, pi and chi jointly, with an AND-product count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3425 (open)",
+      "relationship": "Checkerboard-sector frontier of the step mappings. A checkerboard sector is a sign pattern across coordinates, not a slice-period sector; no dimension, AND-product count or iota periodicity condition is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3371 (open)",
+      "relationship": "Zero-capacity sector frontier: rho and iota preserve, theta pi and chi leak. The zero-capacity sector is a rate/capacity support condition; slice-period sectors are preserved by theta, rho, pi and chi and exited only through iota, the opposite pattern."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3079 (closed, merit-rejected 0)",
+      "relationship": "Exact slice-parity step frontier: chi quadratic form, theta shift, pi invariant, iota flip iff. Rejected on merit; no parity law is used or claimed here. This is a period-sector invariance, dimension and AND-product frontier, a different family."
+    }
+  ],
+  "research_direction": "EthLib KeccakBits slice-period sector: iota-free round invariance, exact 25d chi AND products, iota exit iff round-constant periodicity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+        "title": "EthLib KeccakBits bit model (pinned source)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Supplies theta, rho, pi, chi, iota, rhoOffset and roundConstantBit being classified.",
+        "priority_evidence": "Pinned at 212d502f in Policy v7 before this proof; three-gate search 2026-12-22 (661 credited slugs, 617 bricks query+symbol, 3374 PR titles) found no credited, open, merged or closed coverage of slice-period sectors; closest priors #3372/#3018/#1031/#2979/#3425/#3371/#3079 distinguished in prior_art."
+      },
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202: SHA-3 Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Normative source: section 3.2 defines theta, rho, pi, chi and iota and section 3.3 the round Rnd = iota after chi after pi after rho after theta, whose sector invariance and iota exit are classified.",
+        "priority_evidence": "FIPS 202 (2015) predates the pinned EthLib code and is the specification it implements."
+      }
+    ],
+    "discovery_basis": "Searched credited slugs (661 fresh), bricks index (617, query+symbol) and PR titles (3374, 339 open, 664 merged) with synonyms slice-period, periodic sector, z-constant, invariant sector, subspace trail, slice rotation and round-constant periodicity on 2026-12-22; zero credited slug, zero bricks hits, no PR title on this sector; closest priors distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-slice-period-sector-and-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-slice-period-sector-and-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by three-gate competition search, stated and proved the exact classification in Lean 4.36.0 against the pinned EthLib imports, verified locally with lean --trust=0 (exit 0, axioms propext/Classical.choice/Quot.sound only, canonical pp.all measured 16181B, triviality 0/5)."
+  },
+  "limitations": "Slice-period sectors only: general affine subspace trails, other invariant sectors and the AND cost of a full round after iota exits the sector are not classified. The 25d count is the sharp chi AND-product count on the sector, not a circuit lower bound for unrestricted Keccak-f[1600]. No milestone statement is claimed."
+}
